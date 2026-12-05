@@ -41,9 +41,13 @@ app.get('/tasks', tasksController.getTasks);
 
 app.get('/tasks/:id', tasksController.getTaskById);
 
-app.post('/tasks', tasksController.createTask);
+app.post('/tasks', validate.validateTaskOnUpdate, tasksController.createTask);
 
-app.patch('/tasks/:id', tasksController.updateTaskByID);
+app.patch(
+  '/tasks/:id',
+  validate.validateTaskOnUpdate,
+  tasksController.updateTaskByID
+);
 
 app.delete('/tasks/:id', tasksController.deleteTaskById);
 
