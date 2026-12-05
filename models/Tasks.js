@@ -58,3 +58,7 @@ class TasksDB {
     return foundIndex === -1 ? null : this.tasks.splic[(foundIndex, 1)];
   }
 }
+
+const tasksDbInstance = new TasksDB(tasksDB);
+
+module.exports = tasksDbInstance;
