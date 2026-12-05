@@ -1,10 +1,9 @@
-const { de } = require('date-fns/locale');
 const { TaskDB } = require('./../models');
 
 module.exports.getTasks = (req, res) => {
   const tasks = TaskDB.getTasks();
   if (tasks) {
-    res.status(200).send(tasks);
+    return res.status(200).send(tasks);
   }
   res.status(404).send('Tasks not found');
 };
@@ -42,7 +41,7 @@ module.exports.deleteTaskById = (req, res) => {
 
   const deleteTask = TaskDB.deleteTask(id);
   if (deleteTask) {
-    res.status(200).send();
+    return res.status(204).send();
   }
   res.status(404).send('Task not found');
 };

@@ -50,12 +50,12 @@ class TasksDB {
         ...value,
       };
     }
-    return foundIndex === -1 ? null : this.contacts[foundIndex];
+    return foundIndex === -1 ? null : this.tasks[foundIndex];
   }
 
   deleteTask (id) {
     const foundIndex = this.tasks.findIndex(t => t.id === id);
-    return foundIndex === -1 ? null : this.tasks.splic[(foundIndex, 1)];
+    return foundIndex === -1 ? null : this.tasks.splice(foundIndex, 1);
   }
 }
 

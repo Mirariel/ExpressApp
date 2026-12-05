@@ -1,7 +1,7 @@
 const express = require('express');
 
 const { validate, errorHandlers } = require('./middleware');
-const { contactsController } = require('./controllers');
+const { contactsController, tasksController } = require('./controllers');
 
 const app = express();
 
@@ -19,29 +19,33 @@ app.get(
   }
 );
 
-// GET /constacts?page=1&results=5
 app.get('/contacts/', contactsController.getContacts);
 
-// POST /contacts (body)
 app.post(
   '/contacts',
   validate.validateContactOnCreate,
   contactsController.createContact
 );
 
-// GET /contacts/5
 app.get('/contacts/:id', contactsController.getContactById);
 
-// PATCH /contacts/5 (body)
 app.patch(
   '/contacts/:id',
   validate.validateContactOnUpdate,
   contactsController.updateContactById
 );
 
-// реалізувати endpoint для видалення конкретного контакту
-// DELETE /contacts/5
 app.delete('/contacts/:id', contactsController.deleteContactById);
+
+app.get('/tasks', tasksController.getTasks);
+
+app.get('/tasks/:id', tasksController.getTaskById);
+
+app.post('/tasks', tasksController.createTask);
+
+app.patch('/tasks/:id', tasksController.updateTaskByID);
+
+app.delete('/tasks/:id', tasksController.deleteTaskById);
 
 app.use(errorHandlers.validationErrorHandler, errorHandlers.errorHandler);
 
