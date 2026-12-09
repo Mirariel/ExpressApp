@@ -1,3 +1,5 @@
+const createError = require('http-errors');
+
 const { TaskDB } = require('./../models');
 
 module.exports.getTasks = (req, res) => {
@@ -5,7 +7,8 @@ module.exports.getTasks = (req, res) => {
   if (tasks) {
     return res.status(200).send(tasks);
   }
-  res.status(404).send('Tasks not found');
+
+  next(createError(404, 'Tasks not found'));
 };
 
 module.exports.createTask = (req, res) => {
@@ -20,7 +23,7 @@ module.exports.getTaskById = (req, res) => {
   if (foundTask) {
     return res.status(200).send(foundTask);
   }
-  res.status(404).send('Task not found');
+  next(createError(404, 'Tasks not found'));
 };
 
 module.exports.updateTaskByID = (req, res) => {
@@ -33,7 +36,7 @@ module.exports.updateTaskByID = (req, res) => {
   if (updateTask) {
     return res.status(200).send(updateTask);
   }
-  res.status(404).send('Task not found');
+  next(createError(404, 'Tasks not found'));
 };
 
 module.exports.deleteTaskById = (req, res) => {
@@ -43,5 +46,5 @@ module.exports.deleteTaskById = (req, res) => {
   if (deleteTask) {
     return res.status(204).send();
   }
-  res.status(404).send('Task not found');
+  next(createError(404, 'Tasks not found'));
 };
