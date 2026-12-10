@@ -3,7 +3,8 @@ const createError = require('http-errors');
 const { TaskDB } = require('./../models');
 
 module.exports.getTasks = (req, res, next) => {
-  const tasks = TaskDB.getTasks();
+  const { page = 1, results = 5 } = req.query;
+  const tasks = TaskDB.getTasks(parseInt(page), parseInt(results));
   if (tasks) {
     return res.status(200).send(tasks);
   }

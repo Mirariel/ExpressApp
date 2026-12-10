@@ -28,8 +28,14 @@ class TasksDB {
     this.tasks = [...arr];
   }
 
-  getTasks () {
-    return this.tasks;
+  getTasks (page, results) {
+    if (page < 1) {
+      page = 1;
+    }
+    if (results < 1) {
+      results = 5;
+    }
+    return [...this.tasks.slice((page - 1) * results, page * results)];
   }
 
   createTask (newTask) {
